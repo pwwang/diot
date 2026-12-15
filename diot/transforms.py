@@ -3,17 +3,22 @@
 @Attribute:
     TRANSFORMS: Builtin transforms
 """
-from typing import Dict, Callable
+from typing import Dict, Callable, Union
 import re
 import keyword
-import inflection
 
 # Keys are transformed far more often than they are distinct: building one
 # Diot of N keys transforms each key several times, so a config with a few
 # thousand keys makes millions of identical calls. The regexes below dominate
 # the profile, so remembering results is the single biggest win in Diot.
-_SAFE_CACHE: Dict[tuple, str] = {}
+# Exact str and exact bytes never compare equal in Python, so bare items can be
+# keyed directly without allocating a (type, item) wrapper tuple per lookup.
+_SAFE_CACHE: Dict[Union[str, bytes], str] = {}
 _SAFE_CACHE_MAX = 8192
+
+_RE_NON_WORD = re.compile(r'[^A-Za-z0-9_]+')
+_RE_DOTS = re.compile(r'_?\.+|\.+_?')
+_KEYWORDS = frozenset(keyword.kwlist)
 
 
 def safe_transform(item: str) -> str:
@@ -30,20 +35,20 @@ def safe_transform(item: str) -> str:
     Returns:
         The safely-transformed item
     """
-    # Only str and bytes are remembered: other objects may change their str()
-    # representation between calls, so their result must not be reused.
-    if type(item) is not str and type(item) is not bytes:
+    # Only exact str and bytes are remembered: other objects may change their
+    # str() representation between calls, so their result must not be reused.
+    t = type(item)
+    if t is not str and t is not bytes:
         return _safe_transform(item)
 
-    key = (type(item), item)
-    hit = _SAFE_CACHE.get(key)
+    hit = _SAFE_CACHE.get(item)
     if hit is not None:
         return hit
 
     out = _safe_transform(item)
     if len(_SAFE_CACHE) >= _SAFE_CACHE_MAX:
         _SAFE_CACHE.clear()
-    _SAFE_CACHE[key] = out
+    _SAFE_CACHE[item] = out
     return out
 
 
@@ -53,12 +58,12 @@ def _safe_transform(item: str) -> str:
     if isinstance(item, bytes):
         item = item.decode("utf-8")
     item = str(item)
-    item = re.sub(r'[^A-Za-z0-9_]+', '.', item)
-    item = re.sub(r'_?\.+|\.+_?', '_', item)
+    item = _RE_NON_WORD.sub('.', item)
+    item = _RE_DOTS.sub('_', item)
     if not item:
         return ''
     return ('_' + item
-            if item[0] in '0123456789' or item in keyword.kwlist
+            if '0' <= item[0] <= '9' or item in _KEYWORDS
             else item)
 
 
@@ -78,6 +83,8 @@ def camel_case(item: str) -> str:
     Returns:
         The camel_case-transformed item
     """
+    import inflection
+
     item = safe_transform(item)
     return inflection.camelize(item, False)
 
@@ -98,6 +105,8 @@ def snake_case(item: str) -> str:
     Returns:
         The snake_case-transformed item
     """
+    import inflection
+
     item = safe_transform(item)
     return inflection.underscore(item)
 
