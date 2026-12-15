@@ -535,6 +535,13 @@ def test_diot_construct_ignores_none():
     assert d == {"a": 1}
 
 
+def test_init_is_idempotent():
+    d = Diot(a=1, b=2)
+    d.__init__(x=9)
+    assert d == {"a": 1, "b": 2}
+    assert "x" not in d
+
+
 def test_hashable():
     d1 = Diot(a=1, b=2)
     d2 = Diot(a=1, b=2)
