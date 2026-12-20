@@ -1,0 +1,117 @@
+{
+ "repo": "diot",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.05,
+  "tail": ".............                                                            [100%]\n============================= slowest 5 durations ==============================\n0.27s call     tests/property/test_diot_invariants.py::test_update_recursively_merges_all_nested_levels\n0.07s call     tests/property/test_diot_invariants.py::test_hash_identity_contract\n0.07s call     tests/property/test_diot_invariants.py::test_deepcopy_preserves_config_and_is_independent\n0.07s call     tests/property/test_diot_invariants.py::test_missing_handler_literal_defaults\n0.06s call     tests/property/test_diot_invariants.py::test_missing_handler_callable_and_default_errors\n13 passed in 0.91s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_hash_identity_contract",
+   "pre_fix_commit": "ca3a99a2add4b6f9d6ebd6b00ce3ddf421beaca8",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "    h = hash(d1)\n        ^^^^^^^^\nE   TypeError: unhashable type: 'Diot'\nE   Failing test case: test_hash_identity_contract(\nE       pairs=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_hash_identity_contract - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.19s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_callable_and_default_errors",
+   "pre_fix_commit": "72571722bbaf5475d15ea9389a1d00e44eddcaed",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": "_callable_and_default_errors.<locals>.handler at 0x7e28726c5080>})\nE   Failing test case: test_missing_handler_callable_and_default_errors(\nE       # The test always failed when commented parts were varied together.\nE       pairs=[],  # or any other generated value\nE       missing='q',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_missing_handler_callable_and_default_errors\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.33s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_literal_defaults",
+   "pre_fix_commit": "7b302b986fe41e498f84819287e07d1f3b6a6398",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E   (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)\nE   Failing explicit example: test_missing_handler_literal_defaults(\nE       pairs=[],\nE       default=0,\nE       missing='qmissing',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_missing_handler_literal_defaults\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.76s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_exception_propagates_to_attribute",
+   "pre_fix_commit": "350751f1b16d3296b6529b54c3a74300bbd8cbd5",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 6.1,
+   "tail": "    |     pairs=[],  # or any other generated value\n    |     missing='q',  # or any other generated value\n    |     kind='exception_class',  # or any other generated value\n    |     message='',  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_missing_handler_exception_propagates_to_attribute\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.96s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_deepcopy_preserves_config_and_is_independent",
+   "pre_fix_commit": "267f6a1c9c2c3b3f759c4bf4f0072792f2a6f335",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.6,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       pairs=[],  # or any other generated value\nE       transform='safe',  # or any other generated value\nE       nest_types=True,  # or any other generated value\nE       missing=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_deepcopy_preserves_config_and_is_independent\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.40s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_update_recursively_merges_all_nested_levels",
+   "pre_fix_commit": "fea74e7b08df016c625706ff49b24f91affd6ec3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.5,
+   "tail": "\nE     Use -v to get more diff\nE   Failing test case: test_update_recursively_merges_all_nested_levels(\nE       pair=({'a': {'a': {'a': None, 'b': None}, 'b': {'a': None, 'b': None}}, 'b': {'a': {'a': None, 'b': None}, 'b': {'a': None, 'b': None}}},\nE        {'a': {'a': {'a': None}}}),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_update_recursively_merges_all_nested_levels\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.82s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_transform_alias_same_object_assignment",
+   "pre_fix_commit": "a8160ed4460da68af26bd17d4b3e2867bd1a091f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       sep_original=' ',  # or any other generated value\nE       sep_alias='-',  # or any other generated value\nE       value=[],  # or any other generated value\nE       fresh=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_transform_alias_same_object_assignment\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.04s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_nest_preserves_sequence_subclass_types",
+   "pre_fix_commit": "b2e7b8b5d5367b39878f0b0925d6649fe23d5732",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.1,
+   "tail": "E    +  where <class 'list'> = type([()])\nE   Failing test case: test_nest_preserves_sequence_subclass_types(\nE       # The test always failed when commented parts were varied together.\nE       items=[],  # or any other generated value\nE       nest_types=True,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_nest_preserves_sequence_subclass_types\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.92s"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_rtoml_import_error_names_package",
+   "pre_fix_commit": "d6234e868725a5ca6fdd202308694e19396d3936",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.2,
+   "tail": "===================================\n________________ test_missing_rtoml_import_error_names_package _________________\ntests/property/test_diot_invariants.py:554: in test_missing_rtoml_import_error_names_package\n    assert \"rtoml\" in message\nE   AssertionError: assert 'rtoml' in 'You need toml installed to export Diot as toml.'\n=========================== short test summary info ============================\nFAILED tests/property/test_diot_invariants.py::test_missing_rtoml_import_error_names_package\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_iteration_and_copy_preserve_order",
+   "pre_fix_commit": "d91917d8c2f1a7ad0416ddf2c1db1f90a13725fb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.6,
+   "tail": "ing test case: test_ordereddiot_iteration_and_copy_preserve_order(\nE       # The test always failed when commented parts were varied together.\nE       pairs=[('ka', None)],  # or any other generated value\nE       new_key='n',  # or any other generated value\nE       new_value=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_ordered_invariants.py::test_ordereddiot_iteration_and_copy_preserve_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.35s"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_copy_has_independent_key_order",
+   "pre_fix_commit": "22f5e60304efcbb199f71d1a461c65dd069890df",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.1,
+   "tail": "E       pairs=[('ka', None)],  # or any other generated value\nE       extra_key='n',  # or any other generated value\nE       extra_value=None,  # or any other generated value\nE       original_key='Z',  # or any other generated value\nE       other_extra_key='Y',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_ordered_invariants.py::test_ordereddiot_copy_has_independent_key_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.77s"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_setdefault_registers_new_key_in_order",
+   "pre_fix_commit": "b2e7b8b5d5367b39878f0b0925d6649fe23d5732",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.6,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       pairs=[],  # or any other generated value\nE       new_key='n',  # or any other generated value\nE       new_value=None,  # or any other generated value\nE       replacement=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_ordered_invariants.py::test_ordereddiot_setdefault_registers_new_key_in_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.38s"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_pop_removes_or_preserves_order",
+   "pre_fix_commit": "78fe4f96bfd2e7a02517a2bd9b4f49463353341c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.4,
+   "tail": "E   Failing test case: test_ordereddiot_pop_removes_or_preserves_order(\nE       # The test always failed when commented parts were varied together.\nE       pairs=[('ka', None)],  # or any other generated value\nE       default=None,  # or any other generated value\nE       missing='n',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_ordered_invariants.py::test_ordereddiot_pop_removes_or_preserves_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.20s"
+  }
+ ],
+ "errors": []
+}

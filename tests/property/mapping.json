@@ -1,0 +1,301 @@
+{
+ "repo": "diot",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_hash_identity_contract",
+   "invariant": "Diot and its subclasses are identity-hashable, with a hash that is stable across repeated calls, set/dict membership, and mutations.",
+   "primary_fix": "b36904c24894af60d981ae343377c09186a1b978",
+   "fix_commits": [
+    "b36904c24894af60d981ae343377c09186a1b978"
+   ],
+   "pre_fix_commit": "ca3a99a2add4b6f9d6ebd6b00ce3ddf421beaca8",
+   "demonstrated": "confirmed: FAILED at pre-fix ca3a99a2ad"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_callable_and_default_errors",
+   "invariant": "A diot_missing callable receives the missing key and the diot on both item and attribute access without inserting the key, while the default handler raises KeyError by item and AttributeError by attribute.",
+   "primary_fix": "853e050fbd7dae90575ff700b41bb74f96a8a03f",
+   "fix_commits": [
+    "853e050fbd7dae90575ff700b41bb74f96a8a03f"
+   ],
+   "pre_fix_commit": "72571722bbaf5475d15ea9389a1d00e44eddcaed",
+   "demonstrated": "confirmed: FAILED at pre-fix 72571722bb"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_literal_defaults",
+   "invariant": "Any non-exception, non-callable diot_missing value (including falsy defaults such as 0, False and None) is returned directly for missing keys via both item and attribute access without inserting the key.",
+   "primary_fix": "e49a81aadc2dc12274a8c6d067f6bc7b284a6999",
+   "fix_commits": [
+    "e49a81aadc2dc12274a8c6d067f6bc7b284a6999",
+    "853e050fbd7dae90575ff700b41bb74f96a8a03f"
+   ],
+   "pre_fix_commit": "7b302b986fe41e498f84819287e07d1f3b6a6398",
+   "demonstrated": "confirmed: FAILED at pre-fix 7b302b986f"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_handler_exception_propagates_to_attribute",
+   "invariant": "Exceptions configured through diot_missing (class, instance, or raising callable) propagate identically from item and attribute access without being converted into AttributeError.",
+   "primary_fix": "5b8b3886b9f5697b7723f609881e66dd8f5a479a",
+   "fix_commits": [
+    "5b8b3886b9f5697b7723f609881e66dd8f5a479a",
+    "853e050fbd7dae90575ff700b41bb74f96a8a03f"
+   ],
+   "pre_fix_commit": "350751f1b16d3296b6529b54c3a74300bbd8cbd5",
+   "demonstrated": "confirmed: FAILED at pre-fix 350751f1b1"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_deepcopy_preserves_config_and_is_independent",
+   "invariant": "deepcopy of a Diot preserves all __diot__ configuration metadata (nest types, transform, keymaps, missing handler) while producing independent content and independent mutable metadata.",
+   "primary_fix": "d7eef336eadc9d428268388859abb1059937d92b",
+   "fix_commits": [
+    "d7eef336eadc9d428268388859abb1059937d92b"
+   ],
+   "pre_fix_commit": "267f6a1c9c2c3b3f759c4bf4f0072792f2a6f335",
+   "demonstrated": "confirmed: FAILED at pre-fix 267f6a1c9c"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_update_recursively_merges_all_nested_levels",
+   "invariant": "update_recursively merges nested mappings recursively at every depth, preserving sibling keys not present in the update and leaving the update mapping unmodified.",
+   "primary_fix": "1e7caf1cf667cea4e624a6a18a7ce669642beaf2",
+   "fix_commits": [
+    "1e7caf1cf667cea4e624a6a18a7ce669642beaf2"
+   ],
+   "pre_fix_commit": "fea74e7b08df016c625706ff49b24f91affd6ec3",
+   "demonstrated": "confirmed: FAILED at pre-fix fea74e7b08"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_transform_alias_same_object_assignment",
+   "invariant": "Assigning the identical stored object under a key whose transformed name collides with an existing key is allowed and keeps all access paths consistent, while assigning a different object raises KeyError without mutating the mapping or keymaps.",
+   "primary_fix": "395290851a65e748679459709a435d6d9295605e",
+   "fix_commits": [
+    "395290851a65e748679459709a435d6d9295605e"
+   ],
+   "pre_fix_commit": "a8160ed4460da68af26bd17d4b3e2867bd1a091f",
+   "demonstrated": "confirmed: FAILED at pre-fix a8160ed446"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_nest_preserves_sequence_subclass_types",
+   "invariant": "Nesting preserves the concrete list/tuple subclass type of sequence values recursively while still converting contained dicts to the destination Diot type.",
+   "primary_fix": "476c9646650c7669e71700f078da8b2b2723587d",
+   "fix_commits": [
+    "476c9646650c7669e71700f078da8b2b2723587d"
+   ],
+   "pre_fix_commit": "b2e7b8b5d5367b39878f0b0925d6649fe23d5732",
+   "demonstrated": "confirmed: FAILED at pre-fix b2e7b8b5d5"
+  },
+  {
+   "nodeid": "tests/property/test_diot_invariants.py::test_missing_rtoml_import_error_names_package",
+   "invariant": "When the optional rtoml dependency is missing, to_toml raises an ImportError whose message names rtoml (the package to install), both with and without an output filename.",
+   "primary_fix": "fde37f5b9976bc0b57a1b3dd29d6e03cc8c84daf",
+   "fix_commits": [
+    "fde37f5b9976bc0b57a1b3dd29d6e03cc8c84daf"
+   ],
+   "pre_fix_commit": "d6234e868725a5ca6fdd202308694e19396d3936",
+   "demonstrated": "confirmed: FAILED at pre-fix d6234e8687"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_iteration_and_copy_preserve_order",
+   "invariant": "OrderedDiot iteration, reversed iteration, items/values views and copy() all follow and preserve the logical orderedkeys order even after front insertion shifts order away from dict insertion order.",
+   "primary_fix": "a7c7b7cb08f8b11fa3c6929a7fb1968a4b89a87d",
+   "fix_commits": [
+    "a7c7b7cb08f8b11fa3c6929a7fb1968a4b89a87d"
+   ],
+   "pre_fix_commit": "d91917d8c2f1a7ad0416ddf2c1db1f90a13725fb",
+   "demonstrated": "confirmed: FAILED at pre-fix d91917d8c2"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_copy_has_independent_key_order",
+   "invariant": "An OrderedDiot copy has independent key-order bookkeeping: adding, deleting or inserting keys in the copy leaves the original order untouched and vice versa.",
+   "primary_fix": "866dc30ba2bae48879741acd948a801f043a9b47",
+   "fix_commits": [
+    "866dc30ba2bae48879741acd948a801f043a9b47"
+   ],
+   "pre_fix_commit": "22f5e60304efcbb199f71d1a461c65dd069890df",
+   "demonstrated": "confirmed: FAILED at pre-fix 22f5e60304"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_setdefault_registers_new_key_in_order",
+   "invariant": "OrderedDiot.setdefault registers a missing key in orderedkeys like item assignment (appending at the end) and returns it, while leaving existing keys' values and positions unchanged.",
+   "primary_fix": "476c9646650c7669e71700f078da8b2b2723587d",
+   "fix_commits": [
+    "476c9646650c7669e71700f078da8b2b2723587d"
+   ],
+   "pre_fix_commit": "b2e7b8b5d5367b39878f0b0925d6649fe23d5732",
+   "demonstrated": "confirmed: FAILED at pre-fix b2e7b8b5d5"
+  },
+  {
+   "nodeid": "tests/property/test_ordered_invariants.py::test_ordereddiot_pop_removes_or_preserves_order",
+   "invariant": "OrderedDiot.pop removes the popped existing key from orderedkeys, while popping a missing key (with default returning it, without default raising KeyError) leaves the key order and contents unchanged.",
+   "primary_fix": "73f8bf28e1dbe54477f312d1c893130bd9f41ce0",
+   "fix_commits": [
+    "73f8bf28e1dbe54477f312d1c893130bd9f41ce0"
+   ],
+   "pre_fix_commit": "78fe4f96bfd2e7a02517a2bd9b4f49463353341c",
+   "demonstrated": "confirmed: FAILED at pre-fix 78fe4f96bf"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "96e5991c166e79766cecd6ab231187ef4f68ee28",
+   "date": "2026-11-25",
+   "subject": "ci: fix documentation workflow project installation (0.3.5)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only (.github/workflows/docs.yml) - no runtime change"
+  },
+  {
+   "sha": "b36904c24894af60d981ae343377c09186a1b978",
+   "date": "2026-03-06",
+   "subject": "feat: implement __hash__ method for Diot to support hashability (Make Diot object hashable Fixes #6)",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_hash_identity_contract",
+   "reason": null
+  },
+  {
+   "sha": "e49a81aadc2dc12274a8c6d067f6bc7b284a6999",
+   "date": "2025-04-18",
+   "subject": "feat: allow directly using diot_missing as default value for missing key (#5)",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_missing_handler_literal_defaults",
+   "reason": null
+  },
+  {
+   "sha": "2ee381de459244d63b0e18aab7a3062fc562e7fc",
+   "date": "2025-04-18",
+   "subject": "docs: update docstring to clarify diot_missing behavior for missing keys (#5)",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/docstring only - no runtime change"
+  },
+  {
+   "sha": "5b8b3886b9f5697b7723f609881e66dd8f5a479a",
+   "date": "2025-04-18",
+   "subject": "fix: fix diot_missing exception not working for when key is accessed as attribute",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_missing_handler_exception_propagates_to_attribute",
+   "reason": null
+  },
+  {
+   "sha": "85e822aff31630a9130734cca4cda93c858ff769",
+   "date": "2025-02-19",
+   "subject": "fix: update type hints for better type checking and add py.typed for type support",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/type-hint annotations and py.typed only - no runtime change"
+  },
+  {
+   "sha": "d7eef336eadc9d428268388859abb1059937d92b",
+   "date": "2023-10-20",
+   "subject": "\ud83d\udc1b Fix deepcopy not copying metadata in `__diot__`",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_deepcopy_preserves_config_and_is_independent",
+   "reason": null
+  },
+  {
+   "sha": "1e7caf1cf667cea4e624a6a18a7ce669642beaf2",
+   "date": "2023-06-24",
+   "subject": "\ud83d\ude91 Fix update_recursively not upgrading the 2nd layer and on",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_update_recursively_merges_all_nested_levels",
+   "reason": null
+  },
+  {
+   "sha": "b648dc2ebc0167a65f6e2acba1644ac83073202b",
+   "date": "2023-03-21",
+   "subject": "\ud83d\udcdd Fix badges in README",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README badges)"
+  },
+  {
+   "sha": "73f8bf28e1dbe54477f312d1c893130bd9f41ce0",
+   "date": "2023-03-21",
+   "subject": "\ud83d\udc1b Fix pop for OrderedDiot",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_ordered_invariants.py::test_ordereddiot_pop_removes_or_preserves_order",
+   "reason": null
+  },
+  {
+   "sha": "fde37f5b9976bc0b57a1b3dd29d6e03cc8c84daf",
+   "date": "2022-05-09",
+   "subject": "\u270f\ufe0f Fix a typo in ImportError message",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_missing_rtoml_import_error_names_package",
+   "reason": null
+  },
+  {
+   "sha": "853e050fbd7dae90575ff700b41bb74f96a8a03f",
+   "date": "2021-09-22",
+   "subject": "\u2728 Add key missing handler (#3)",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_missing_handler_callable_and_default_errors",
+   "reason": null
+  },
+  {
+   "sha": "c2a8ae318b3d29e77d9edcb77dce27a326e0b002",
+   "date": "2021-09-20",
+   "subject": "\ud83d\udea8 Fix linting",
+   "module": "diot/transforms.py",
+   "kind": "code",
+   "test": null,
+   "reason": "linting/blank-line formatting only - no runtime change"
+  },
+  {
+   "sha": "395290851a65e748679459709a435d6d9295605e",
+   "date": "2021-09-20",
+   "subject": "\ud83d\udc1b Fix transformable keys not allowed to assign with the same object",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_transform_alias_same_object_assignment",
+   "reason": null
+  },
+  {
+   "sha": "0d8b7ebf47bdb83b649c32fa0c800cdbbab216fb",
+   "date": "2020-10-05",
+   "subject": "Fix linting",
+   "module": "diot/diot.py",
+   "kind": "code",
+   "test": null,
+   "reason": "linting/line-wrapping formatting only - no runtime change"
+  },
+  {
+   "sha": "866dc30ba2bae48879741acd948a801f043a9b47",
+   "date": "2020-09-11",
+   "subject": "Fix od copy",
+   "module": "diot.py",
+   "kind": "code",
+   "test": "tests/property/test_ordered_invariants.py::test_ordereddiot_copy_has_independent_key_order",
+   "reason": null
+  },
+  {
+   "sha": "a7c7b7cb08f8b11fa3c6929a7fb1968a4b89a87d",
+   "date": "2020-05-04",
+   "subject": "Fix OrderedDict copy issue; Add iter for OrderedDict to keep order for iter(ODiot)",
+   "module": "diot.py",
+   "kind": "code",
+   "test": "tests/property/test_ordered_invariants.py::test_ordereddiot_iteration_and_copy_preserve_order",
+   "reason": null
+  },
+  {
+   "sha": "476c9646650c7669e71700f078da8b2b2723587d",
+   "date": "2020-01-11",
+   "subject": "Keep orginal type of list in nest; Fix setdefault not adding keys for OrderedDiot",
+   "module": "diot.py",
+   "kind": "code",
+   "test": "tests/property/test_diot_invariants.py::test_nest_preserves_sequence_subclass_types",
+   "reason": null
+  }
+ ]
+}
