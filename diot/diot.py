@@ -17,8 +17,8 @@ from typing import (
     cast,
 )
 
-from .transforms import TRANSFORMS
-from .utils import DiotFrozenError, nest, to_dict
+from .transforms import TRANSFORMS, _SAFE_CACHE, safe_transform
+from .utils import DiotFrozenError, _nest, nest, to_dict
 
 if TYPE_CHECKING:
     from argparse import Namespace
@@ -42,6 +42,23 @@ class _DiotMissingDefault:
 # When accessed with d['a'], a KeyError will be raised
 # This class makes it pickable than object
 DIOT_MISSING_DEFAULT = _DiotMissingDefault()
+
+
+def _unpickle_diot(
+    cls: type[Diot],
+    items: list[tuple[Any, Any]],
+    transform: Any,
+    nest_types: Any,
+    frozen: Any,
+    missing: Any,
+) -> Diot:
+    return cls(
+        items,
+        diot_transform=transform,
+        diot_nest=nest_types,
+        diot_frozen=frozen,
+        diot_missing=missing,
+    )
 
 
 class Diot(dict[str, Any]):
@@ -93,14 +110,6 @@ class Diot(dict[str, Any]):
     # entry: every `self.__diot__` read then raised AttributeError and fell back
     # into __getattr__, which showed up as ~14M fallback calls per run.
     __slots__ = ("__dict__",)
-
-    def __new__(cls, *args: Any, **kwargs: Any) -> "Diot":
-        ret = super().__new__(cls)
-        # unpickling will not call __init__
-        # we use a flag '__inited__' to tell if __init__ has been called
-        # is there a better way?
-        ret.__init__(*args, **kwargs)  # type: ignore[misc]
-        return ret
 
     @classmethod
     def from_namespace(
@@ -158,107 +167,170 @@ class Diot(dict[str, Any]):
         return ret
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        if self.__dict__.get("__inited__"):
-            return
+        if kwargs:
+            diot_nest = kwargs.pop("diot_nest", True)
+            diot_transform = kwargs.pop("diot_transform", safe_transform)
+            diot_frozen = kwargs.pop("diot_frozen", False)
+            diot_missing = kwargs.pop("diot_missing", DIOT_MISSING_DEFAULT)
+            if isinstance(diot_transform, str):
+                diot_transform = TRANSFORMS[diot_transform]
+        else:
+            diot_nest = True
+            diot_transform = safe_transform
+            diot_frozen = False
+            diot_missing = DIOT_MISSING_DEFAULT
 
-        self.__dict__["__inited__"] = True
-        self.__dict__.setdefault("__diot__", {})
-        self.__diot__["keymaps"] = {}
-        self.__diot__["nest"] = kwargs.pop("diot_nest", True)
-        self.__diot__["nest"] = (
+        types: list[type] = (
             [dict, list, tuple]
-            if self.__diot__["nest"] is True
+            if diot_nest is True
             else []
-            if self.__diot__["nest"] is False
-            else list(self.__diot__["nest"])
-            if isinstance(self.__diot__["nest"], tuple)
-            else self.__diot__["nest"]
-            if isinstance(self.__diot__["nest"], list)
-            else [self.__diot__["nest"]]
+            if diot_nest is False
+            else diot_nest
+            if isinstance(diot_nest, list)
+            else list(diot_nest)
+            if isinstance(diot_nest, tuple)
+            else [diot_nest]
         )
-        self.__diot__["transform"] = kwargs.pop("diot_transform", "safe")
-        self.__diot__["frozen"] = False
-        self.__diot__["missing"] = kwargs.pop("diot_missing", DIOT_MISSING_DEFAULT)
-        diot_frozen = kwargs.pop("diot_frozen", False)
-        if isinstance(self.__diot__["transform"], str):
-            self.__diot__["transform"] = TRANSFORMS[self.__diot__["transform"]]
+
+        keymaps: dict[str, Any] = {}
+        inst_dict = self.__dict__
+        diot_cfg = inst_dict.get("__diot__")
+        if diot_cfg is not None and "transform" in diot_cfg:
+            # Already initialized (an explicit repeated __init__ call); keep
+            # the old idempotent behavior without a per-instance flag.
+            return
+        if diot_cfg is None:
+            diot_cfg = {
+                "keymaps": keymaps,
+                "nest": types,
+                "transform": diot_transform,
+                "frozen": False,
+                "missing": diot_missing,
+            }
+            inst_dict["__diot__"] = diot_cfg
+        else:
+            diot_cfg["keymaps"] = keymaps
+            diot_cfg["nest"] = types
+            diot_cfg["transform"] = diot_transform
+            diot_cfg["frozen"] = False
+            diot_cfg["missing"] = diot_missing
 
         # The generator expression here allocated a generator object on every
         # construction (785k per run, ~1s of pure overhead). `args` is forwarded
         # unchanged unless a None is actually present, which is the rare case.
-        if args and None in args:
-            args = tuple(arg for arg in args if arg is not None)
-        super().__init__(*args, **kwargs)
+        if args or kwargs:
+            if args and None in args:
+                args = tuple(arg for arg in args if arg is not None)
+            dict.__init__(self, *args, **kwargs)
 
+        if not self:
+            diot_cfg["frozen"] = diot_frozen
+            return
+
+        cache_get = _SAFE_CACHE.get if diot_transform is safe_transform else None
         for key in self:
-            transformed_key = self.__diot__["transform"](key)
-            if transformed_key in self.__diot__["keymaps"]:
+            transformed_key = (
+                cache_get(key)
+                if cache_get is not None and isinstance(key, str)
+                else None
+            )
+            if transformed_key is None:
+                transformed_key = diot_transform(key)
+            if transformed_key in keymaps:
                 raise KeyError(
-                    f"Keys {self.__diot__['keymaps'][transformed_key]!r} and "
+                    f"Keys {keymaps[transformed_key]!r} and "
                     f"{key!r} will be transformed to the same attribute. "
                     "Either change one of them or use a different "
                     "diot_transform function."
                 )
-            self.__diot__["keymaps"][transformed_key] = key
+            keymaps[transformed_key] = key
 
         # nest values
-        types = self.__diot__["nest"]
         cls = self.__class__
-        frozen_flag = self.__diot__["frozen"] is True
-
         if type(self).__setitem__ is Diot.__setitem__:
             # Writing through self[key] used to nest twice: once here and again
             # inside __setitem__. Nest once and store the result directly, which
             # also skips the keymap lookups __setitem__ repeats for a known key.
-            for key in self:
-                value = dict.__getitem__(self, key)
-                nested = nest(value, types, cls, frozen_flag)
-                if nested is not value:
-                    dict.__setitem__(self, key, nested)
+            if types:
+                types_tuple = tuple(types)
+                has_list = list in types_tuple
+                has_tuple = tuple in types_tuple
+                has_dict = dict in types_tuple
+                direct_dict = (
+                    cls.__init__ is Diot.__init__
+                    and types_tuple == (dict, list, tuple)
+                )
+                for key in self:
+                    value = dict.__getitem__(self, key)
+                    if isinstance(value, types_tuple):
+                        nested = _nest(
+                            value,
+                            types_tuple,
+                            has_list,
+                            has_tuple,
+                            has_dict,
+                            cls,
+                            False,
+                            direct_dict,
+                        )
+                        if nested is not value:
+                            dict.__setitem__(self, key, nested)
         else:
             # A subclass overrides __setitem__ (OrderedDiot records key order, and
             # user subclasses may do more). Keep the original dispatch for those.
             for key in self:
-                self[key] = nest(self[key], types, cls, frozen_flag)
+                self[key] = nest(self[key], types, cls, False)
 
-        self.__diot__["frozen"] = diot_frozen
+        diot_cfg["frozen"] = diot_frozen
 
     def __setattr__(self, name: str, value: Any) -> None:
-        if self.__diot__["frozen"]:
+        diot_cfg = self.__diot__
+        if diot_cfg["frozen"]:
             raise DiotFrozenError("Cannot set attribute to a frozen diot.")
-        self[name] = nest(
-            value,
-            self.__diot__["nest"],
-            self.__class__,
-            self.__diot__["frozen"],
-        )
+        if type(self).__setitem__ is Diot.__setitem__:
+            self[name] = value
+        else:
+            self[name] = nest(
+                value,
+                diot_cfg["nest"],
+                self.__class__,
+                diot_cfg["frozen"],
+            )
 
     def __setitem__(self, name: str, value: Any) -> None:
-        if self.__diot__["frozen"]:
+        diot_cfg = self.__diot__
+        if diot_cfg["frozen"]:
             raise DiotFrozenError("Cannot set item to a frozen diot.")
 
-        transformed_key = self.__diot__["transform"](name)
+        transform = diot_cfg["transform"]
+        keymaps = diot_cfg["keymaps"]
+        transformed_key = (
+            _SAFE_CACHE.get(name)
+            if transform is safe_transform and isinstance(name, str)
+            else None
+        )
+        if transformed_key is None:
+            transformed_key = transform(name)
         if (
-            transformed_key in self.__diot__["keymaps"]
+            transformed_key in keymaps
             and transformed_key != name
-            and self.__diot__["keymaps"][transformed_key] != name
+            and keymaps[transformed_key] != name
             and value is not self[transformed_key]
         ):
             raise KeyError(
                 f"{name!r} will be transformed to the same attribute as "
-                f"{self.__diot__['keymaps'][transformed_key]!r}. "
+                f"{keymaps[transformed_key]!r}. "
                 "Either use a different name or "
                 "a different diot_transform function."
             )
-        self.__diot__["keymaps"][transformed_key] = name
-        super().__setitem__(
+        keymaps[transformed_key] = name
+        types = diot_cfg["nest"]
+        dict.__setitem__(
+            self,
             name,
-            nest(
-                value,
-                self.__diot__["nest"],
-                self.__class__,
-                self.__diot__["frozen"] is True,
-            ),
+            nest(value, types, self.__class__, diot_cfg["frozen"] is True)
+            if types
+            else value,
         )
 
     def __getattr__(self, name: str) -> Any:
@@ -277,14 +349,15 @@ class Diot(dict[str, Any]):
             raise exc from None
 
     def __getitem__(self, name: str) -> Any:
-        original_key = self.__diot__["keymaps"].get(name, name)
+        diot_cfg = self.__diot__
+        original_key = diot_cfg["keymaps"].get(name, name)
         try:
-            return super().__getitem__(original_key)
+            return dict.__getitem__(self, original_key)
         except KeyError as keyerr:
-            missing_handler = self.__diot__["missing"]
+            missing_handler = diot_cfg["missing"]
             # if self.__diot__["missing"] is DIOT_MISSING_DEFAULT:
             # In case it is picked somewhere else
-            if isinstance(self.__diot__["missing"], _DiotMissingDefault):
+            if isinstance(missing_handler, _DiotMissingDefault):
                 raise
 
             if isinstance(missing_handler, Exception):
@@ -597,18 +670,18 @@ class Diot(dict[str, Any]):
         return out
 
     # for pickling and unpickling
-    def __getstate__(self) -> dict[str, Any]:
-        return {}
-
-    def __getnewargs_ex__(self) -> tuple[tuple[Any, ...], dict[str, Any]]:
+    def __reduce_ex__(self, protocol: Any) -> tuple[Any, ...]:
+        diot_cfg = self.__diot__
         return (
-            (list(self.items()),),
-            {
-                "diot_transform": self.__diot__["transform"],
-                "diot_nest": self.__diot__["nest"],
-                "diot_frozen": self.__diot__["frozen"],
-                "diot_missing": self.__diot__["missing"],
-            },
+            _unpickle_diot,
+            (
+                self.__class__,
+                list(self.items()),
+                diot_cfg["transform"],
+                diot_cfg["nest"],
+                diot_cfg["frozen"],
+                diot_cfg["missing"],
+            ),
         )
 
     def to_dict(self) -> Dict[str, Any]:
