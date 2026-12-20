@@ -78,7 +78,7 @@ def nest(
     # nothing to convert
     if not types:
         return value
-    types_tuple = types if type(types) is tuple else tuple(types)
+    types_tuple = types if isinstance(types, tuple) else tuple(types)
     if not isinstance(value, types_tuple):
         return value
     return _nest(

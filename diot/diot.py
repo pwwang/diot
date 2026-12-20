@@ -231,7 +231,7 @@ class Diot(dict[str, Any]):
         for key in self:
             transformed_key = (
                 cache_get(key)
-                if cache_get is not None and type(key) is str
+                if cache_get is not None and isinstance(key, str)
                 else None
             )
             if transformed_key is None:
@@ -306,7 +306,7 @@ class Diot(dict[str, Any]):
         keymaps = diot_cfg["keymaps"]
         transformed_key = (
             _SAFE_CACHE.get(name)
-            if transform is safe_transform and type(name) is str
+            if transform is safe_transform and isinstance(name, str)
             else None
         )
         if transformed_key is None:
