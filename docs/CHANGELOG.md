@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.3.7
+
+- perf: speed up Diot construction, nesting and safe_transform lookup (construction ~1.6-3.3x faster) (#9)
+- test: implicit invariants audit: proofs, argued-only invariants and minimized counterexamples (#8)
+- test: add property tests for historical bug fixes (#10)
+
 ## 0.3.6
 
 - perf: remember safe_transform results, ~1.6x faster config loading
