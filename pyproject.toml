@@ -36,6 +36,7 @@ Repository = "https://github.com/pwwang/diot"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6,<7",
     "flake8>=7.3.0",
     "hypothesis>=6.141.1",
     "pytest>=8",
