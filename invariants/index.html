@@ -1,0 +1,554 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.2.3">
+    
+    
+      
+        <title>Invariants - diot</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.f7f47774.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.3f5d1f46.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
+      
+    
+    
+    
+      <link rel="stylesheet" href="//use.fontawesome.com/releases/v5.8.1/css/all.css">
+    
+      <link rel="stylesheet" href="//use.fontawesome.com/releases/v5.8.1/css/v4-shims.css">
+    
+      <link rel="stylesheet" href="../css/mkapi-common.css">
+    
+      <link rel="stylesheet" href="../style.css">
+    
+    
+      
+
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="none" data-md-color-accent="none">
+  
+    
+    <script>function __prefix(e){return new URL("..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#implicit-invariants-diot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="diot" class="md-header__button md-logo" aria-label="diot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            diot
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Invariants
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="diot" class="md-nav__button md-logo" aria-label="diot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    diot
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Home
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" >
+      
+      <label class="md-nav__link" for="__nav_2">
+        API
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="API" data-md-level="1">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_1" type="checkbox" id="__nav_2_1" >
+      
+      <label class="md-nav__link" for="__nav_2_1">
+        diot
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="diot" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_1">
+          <span class="md-nav__icon md-icon"></span>
+          diot
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/diot/" class="md-nav__link">
+        diot
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/diot.utils/" class="md-nav__link">
+        diot.utils
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/diot.diot/" class="md-nav__link">
+        diot.diot
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/diot.transforms/" class="md-nav__link">
+        diot.transforms
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        Changelog
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#implicit-invariants-diot" class="md-nav__link">
+    Implicit invariants — diot
+  </a>
+  
+    <nav class="md-nav" aria-label="Implicit invariants — diot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#details" class="md-nav__link">
+    Details
+  </a>
+  
+    <nav class="md-nav" aria-label="Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inv-1" class="md-nav__link">
+    INV-1
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inv-2" class="md-nav__link">
+    INV-2
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inv-3" class="md-nav__link">
+    INV-3
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inv-4" class="md-nav__link">
+    INV-4
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inv-5" class="md-nav__link">
+    INV-5
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content" data-md-component="content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  <h1>Invariants</h1>
+                
+                <h2 id="implicit-invariants-diot">Implicit invariants — <code>diot</code></h2>
+<p>Scope: <code>diot</code> dot-accessible mapping, key transforms and serialization. Diot values are used as config objects throughout pipen and simpleconf; transform cache and hash semantics are flagged for optimization.</p>
+<p>Status legend: <strong>proven</strong> = step-by-step argument from cited lines (plus tests where noted); <strong>argued-only</strong> = argued from cited lines and/or a bounded hypothesis search, not a proof; <strong>counterexample found</strong> = minimized failing case saved as an <code>xfail</code> test in <code>tests/test_invariants.py</code>; <strong>unverified</strong> = not established.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Invariant</th>
+<th>Location</th>
+<th>Status</th>
+<th>Opt-relevant</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-1</td>
+<td><code>Diot.pop(name)</code> must find a key by its accessible/transformed name and keep the keymap consistent</td>
+<td><code>diot/diot.py:303-324</code></td>
+<td>counterexample found</td>
+<td>YES — stale keymap/containment affects config merges and any cache keyed on Diot lookups</td>
+<td>Argument: for <code>Diot({'a-b': 1}, diot_transform='safe')</code>, <code>keymaps={'a_b': 'a-b'}</code> (<code>__init__</code> 193-202). <code>pop('a_b')</code>: line 319 maps <code>name</code> to <code>'a-b'</code>, then line 321 does <code>del keymaps['a-b']</code> (the mapped key instead of the keymap key <code>'a_b'</code>) → raises <code>KeyError('a-b')</code>. <code>pop('a-b')</code> (line 319 false) removes the dict entry but leaves <code>keymaps['a_b']='a-b'</code>; afterwards <code>'a_b' in d</code> is True (561-564). Minimized <code>xfail</code> tests: <code>test_pop_accessible_key_after_transform</code>, <code>test_contains_false_after_pop_original_key</code>.</td>
+</tr>
+<tr>
+<td>INV-2</td>
+<td>Equal <code>Diot</code> objects must have equal hashes (Python hash/eq contract) when used as set elements / dict keys</td>
+<td><code>diot/diot.py:459-464</code></td>
+<td>counterexample found</td>
+<td>YES — any cache keyed by Diot values will miss for equal-but-distinct keys</td>
+<td>Argument: <code>Diot</code> inherits content-based <code>dict.__eq__</code> but defines <code>__hash__ = id(self)</code> (459-464). <code>Diot(x=1) == Diot(x=1)</code> is True while <code>hash()</code> values differ; <code>{a, b}</code> has length 2 and <code>{a:1}[b]</code> misses. Minimized <code>xfail</code> test: <code>test_equal_diots_hash_equal</code>. The comment calls identity hashing 'the only safe choice' — that is a design trade-off (mutable mappings should normally be unhashable), recorded here as a design question.</td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td><code>safe_transform</code> is a pure deterministic function of <code>(type(item), item)</code>; the memo <code>_SAFE_CACHE</code> never changes its result</td>
+<td><code>diot/transforms.py:15-47, 50-62</code></td>
+<td>proven</td>
+<td>YES — a global memo cache; key completeness matters</td>
+<td>Argument: only exact <code>str</code>/<code>bytes</code> are cached (35); key is <code>(type(item), item)</code> (38); on miss it computes <code>_safe_transform(item)</code> (43) and stores it (46). The only other state change is <code>clear()</code> when full (44-45), which converts hits to misses but returns the same recomputed value. Passing hypothesis test <code>tests/test_invariants.py::test_safe_transform_cache_matches_uncached</code> (100 examples) also checks idempotence <code>safe_transform(safe_transform(s)) == safe_transform(s)</code>.</td>
+</tr>
+<tr>
+<td>INV-4</td>
+<td>For <code>str</code>/<code>bytes</code> keys, <code>safe_transform</code> is idempotent</td>
+<td><code>diot/transforms.py:19-62</code></td>
+<td>argued-only</td>
+<td>No</td>
+<td>Argument: <code>_safe_transform</code> first replaces runs of non-<code>[A-Za-z0-9_]</code> with <code>.</code> (56), then collapses dot runs with optional underscores to single <code>_</code> (57) and prefixes <code>_</code> only for a leading digit or a Python keyword (60-62). A string already in that normal form contains only <code>[A-Za-z0-9_]</code>, is not empty, and either starts with <code>_</code> or is not a digit/keyword, so the two substitutions and the prefix check are no-ops; special case <code>''</code> stays <code>''</code> (58-59). Bounded hypothesis search in <code>test_safe_transform_cache_matches_uncached</code> found no counterexample (search, not proof; the argument covers all strings).</td>
+</tr>
+<tr>
+<td>INV-5</td>
+<td><code>Diot(d).to_dict()</code> is a faithful recursive plain-dict/list/tuple copy for JSON-like data</td>
+<td><code>diot/utils.py:44-53</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: <code>to_dict</code> recurses on dict -&gt; new dict, tuple -&gt; new tuple, list -&gt; new list (46-52) and returns scalars unchanged (53). Nested dicts/lists/tuples are converted to <code>Diot</code>/converted containers by <code>nest</code> (9-41). Passing property test <code>test_to_dict_roundtrip</code> (100 examples).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="details">Details</h3>
+<h4 id="inv-1">INV-1</h4>
+<ul>
+<li>Invariant: <code>Diot.pop(name)</code> must find a key by its accessible/transformed name and keep the keymap consistent</li>
+<li>Location: <code>diot/diot.py:303-324</code></li>
+<li>Status: <strong>counterexample found</strong></li>
+<li>Optimization relevance: YES — stale keymap/containment affects config merges and any cache keyed on Diot lookups</li>
+<li>Evidence: Argument: for <code>Diot({'a-b': 1}, diot_transform='safe')</code>, <code>keymaps={'a_b': 'a-b'}</code> (<code>__init__</code> 193-202). <code>pop('a_b')</code>: line 319 maps <code>name</code> to <code>'a-b'</code>, then line 321 does <code>del keymaps['a-b']</code> (the mapped key instead of the keymap key <code>'a_b'</code>) → raises <code>KeyError('a-b')</code>. <code>pop('a-b')</code> (line 319 false) removes the dict entry but leaves <code>keymaps['a_b']='a-b'</code>; afterwards <code>'a_b' in d</code> is True (561-564). Minimized <code>xfail</code> tests: <code>test_pop_accessible_key_after_transform</code>, <code>test_contains_false_after_pop_original_key</code>.</li>
+</ul>
+<h4 id="inv-2">INV-2</h4>
+<ul>
+<li>Invariant: Equal <code>Diot</code> objects must have equal hashes (Python hash/eq contract) when used as set elements / dict keys</li>
+<li>Location: <code>diot/diot.py:459-464</code></li>
+<li>Status: <strong>counterexample found</strong></li>
+<li>Optimization relevance: YES — any cache keyed by Diot values will miss for equal-but-distinct keys</li>
+<li>Evidence: Argument: <code>Diot</code> inherits content-based <code>dict.__eq__</code> but defines <code>__hash__ = id(self)</code> (459-464). <code>Diot(x=1) == Diot(x=1)</code> is True while <code>hash()</code> values differ; <code>{a, b}</code> has length 2 and <code>{a:1}[b]</code> misses. Minimized <code>xfail</code> test: <code>test_equal_diots_hash_equal</code>. The comment calls identity hashing 'the only safe choice' — that is a design trade-off (mutable mappings should normally be unhashable), recorded here as a design question.</li>
+</ul>
+<h4 id="inv-3">INV-3</h4>
+<ul>
+<li>Invariant: <code>safe_transform</code> is a pure deterministic function of <code>(type(item), item)</code>; the memo <code>_SAFE_CACHE</code> never changes its result</li>
+<li>Location: <code>diot/transforms.py:15-47, 50-62</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: YES — a global memo cache; key completeness matters</li>
+<li>Evidence: Argument: only exact <code>str</code>/<code>bytes</code> are cached (35); key is <code>(type(item), item)</code> (38); on miss it computes <code>_safe_transform(item)</code> (43) and stores it (46). The only other state change is <code>clear()</code> when full (44-45), which converts hits to misses but returns the same recomputed value. Passing hypothesis test <code>tests/test_invariants.py::test_safe_transform_cache_matches_uncached</code> (100 examples) also checks idempotence <code>safe_transform(safe_transform(s)) == safe_transform(s)</code>.</li>
+</ul>
+<h4 id="inv-4">INV-4</h4>
+<ul>
+<li>Invariant: For <code>str</code>/<code>bytes</code> keys, <code>safe_transform</code> is idempotent</li>
+<li>Location: <code>diot/transforms.py:19-62</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>_safe_transform</code> first replaces runs of non-<code>[A-Za-z0-9_]</code> with <code>.</code> (56), then collapses dot runs with optional underscores to single <code>_</code> (57) and prefixes <code>_</code> only for a leading digit or a Python keyword (60-62). A string already in that normal form contains only <code>[A-Za-z0-9_]</code>, is not empty, and either starts with <code>_</code> or is not a digit/keyword, so the two substitutions and the prefix check are no-ops; special case <code>''</code> stays <code>''</code> (58-59). Bounded hypothesis search in <code>test_safe_transform_cache_matches_uncached</code> found no counterexample (search, not proof; the argument covers all strings).</li>
+</ul>
+<h4 id="inv-5">INV-5</h4>
+<ul>
+<li>Invariant: <code>Diot(d).to_dict()</code> is a faithful recursive plain-dict/list/tuple copy for JSON-like data</li>
+<li>Location: <code>diot/utils.py:44-53</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>to_dict</code> recurses on dict -&gt; new dict, tuple -&gt; new tuple, list -&gt; new list (46-52) and returns scalars unchanged (53). Nested dicts/lists/tuples are converted to <code>Diot</code>/converted containers by <code>nest</code> (9-41). Passing property test <code>test_to_dict_roundtrip</code> (100 examples).</li>
+</ul>
+                
+              
+              
+                
+
+
+              
+            </article>
+          </div>
+        </div>
+        
+      </main>
+      
+        
+<footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.709b4209.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.29db7785.min.js"></script>
+      
+        <script src="../js/mkapi.js"></script>
+      
+    
+  </body>
+</html>
